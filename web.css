@@ -1,0 +1,83 @@
+/* Zchat для сайта: правки поверх общего интерфейса и desktop.css */
+
+/* Звонков на сайте нет: ни кнопки в шапке, ни экрана вызова, ни плашки возврата. */
+#chat-call-btn,
+#call-modal,
+#call-return-pill {
+    display: none !important;
+}
+
+@media (min-width: 900px) {
+    /* В браузере не нужна «рамка окна»: приложение занимает всю страницу. */
+    html,
+    body {
+        height: 100% !important;
+        background: var(--bg-main) !important;
+    }
+
+    body.win-desktop #zchat-shell {
+        border-radius: 0 !important;
+        clip-path: none !important;
+    }
+
+    body.win-desktop #zchat-shell::after {
+        display: none !important;
+    }
+
+    /* Панель заголовка остаётся брендовой, но без кнопок окна и перетаскивания. */
+    body.win-desktop #zchat-titlebar {
+        -webkit-app-region: no-drag;
+        padding-right: 12px;
+    }
+
+    body.win-desktop #zchat-titlebar .ztb-controls,
+    body.win-desktop .zchat-resize {
+        display: none !important;
+    }
+
+    /* Настройки «Сворачивать в трей / Запускать при входе» к сайту не относятся. */
+    body.win-desktop #zchat-desktop-settings {
+        display: none !important;
+    }
+
+    /* Экран входа: карточка на общем фоне без «панели» и лишнего свечения слева. */
+    body.win-desktop.zchat-logged-out #zchat-shell {
+        background:
+            radial-gradient(720px 420px at 50% 0%, rgba(108, 92, 231, 0.16), transparent 70%),
+            var(--bg-main) !important;
+    }
+
+    body.win-desktop.zchat-logged-out #loginWindow {
+        background: transparent !important;
+    }
+
+    body.win-desktop.zchat-logged-out #loginGlow {
+        display: none !important;
+    }
+
+    /* Три точки теперь в брендовой панели заголовка (без оконных кнопок),
+       поэтому выпадающее меню выравниваем по правому краю панели, а не по «крестику» окна. */
+    body.win-desktop #zchat-shell > #dropdown {
+        right: 20px;
+        top: calc(var(--zchat-titlebar-h) + 4px);
+    }
+
+    /* Полноэкранные слои под панелью заголовка не должны вылезать на 40px за нижний край:
+       inset:0 + height:100% + top:40px растягивали их до низа + 40px. */
+    body.win-desktop .modal,
+    body.win-desktop #image-viewer,
+    body.win-desktop #gallery-viewer,
+    body.win-desktop #qr-reader-container,
+    body.win-desktop #loading-screen,
+    body.win-desktop #loading,
+    body.win-desktop #ctx-backdrop,
+    body.win-desktop #ui-dialog-backdrop {
+        height: auto !important;
+        bottom: 0 !important;
+    }
+
+    /* В полноэкранных «Настройках» снизу остаётся место под плавающей панелью вкладок. */
+    body.win-desktop #profile-modal.sheet-full .modal-content {
+        padding-bottom: calc(112px + var(--inset-bottom, env(safe-area-inset-bottom, 0px))) !important;
+    }
+}
