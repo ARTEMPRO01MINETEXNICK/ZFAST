@@ -2762,7 +2762,7 @@
             box-shadow: 0 6px 18px rgba(40,28,80,.16), inset 0 0 0 1px rgba(40,28,80,.08); }
         body.theme-ios-light .zn-tip { background: rgba(255,255,255,.92); color: #1a1726;
             box-shadow: 0 6px 18px rgba(40,28,80,.16), inset 0 0 0 1px rgba(40,28,80,.08); }
-        /* iOS 7 («Old») — как на iPhone 5s, с подписями под иконками */
+        /* «Old» — классический вид, с подписями под иконками */
         body.theme-ios-old .bottom-nav .nav-item > span:not(.icon) { display: block !important; }
         body.theme-ios-old .bottom-nav .nav-item .icon { height: 28px !important; }
 
@@ -2833,7 +2833,7 @@
 
 
         /* ============================================================
-           iOS · Liquid Glass — темы «iOS тёмная» и «iOS светлая»
+           iOS · Жидкое стекло — темы «iOS тёмная» и «iOS светлая»
            Палитра — оригинальная Zchat (берётся от theme-purple / theme-white),
            меняется только геометрия и материал: плавающее стекло.
            ============================================================ */
@@ -2915,7 +2915,7 @@
         body.theme-ios #scroll-bottom-btn { background: var(--nav-bg); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--text-main); }
 
         /* ============================================================
-           Настройки под Liquid Glass: аврора на фоне, стеклянные карточки, кнопки и пилюли тем
+           Настройки под Жидкое стекло: аврора на фоне, стеклянные карточки, кнопки и пилюли тем
            ============================================================ */
         body.theme-ios #profile-modal.sheet-full { background: var(--bg-main); }
         body.theme-ios #profile-modal.sheet-full .modal-content, body.theme-ios #profile-modal .modal-content {
@@ -2952,7 +2952,7 @@
 
 
         /* ============================================================
-           Дизайн «Old» — iOS 7 (iPhone 5s): плоский, без теней и градиентов, тонкие линии,
+           Дизайн «Old» — классический: плоский, без теней и градиентов, тонкие линии,
            полупрозрачные бары, таблицы во всю ширину, цветные квадратики-иконки в настройках.
            ============================================================ */
         body.theme-ios.theme-ios-old { --ios-line: rgba(128,122,150,.32); font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; }
@@ -3013,7 +3013,7 @@
         body.theme-ios.theme-ios-old #profile-modal .theme-pick.active { background: var(--accent); color: #fff; box-shadow: none; }
 
         /* ============================================================
-           Алерт «Выберите дизайн» в стиле iPhone (UIAlertController)
+           Алерт «Выберите дизайн» в системном стиле
            ============================================================ */
         .zios-alert-back { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
             background: rgba(0,0,0,.34); opacity: 0; transition: opacity .2s ease; }
@@ -6773,7 +6773,7 @@
             try {
                 if (!zNotifySupported()) {
                     if (zIsIOS() && !zNotifyIsStandalone()) {
-                        uiAlert('На iPhone уведомления работают, когда Zchat установлен на экран «Домой»: в Safari нажмите «Поделиться» → «На экран “Домой”», откройте Zchat с новой иконки и включите уведомления здесь ещё раз.');
+                        uiAlert('На этом устройстве уведомления работают, когда Zchat установлен на экран «Домой»: в Safari нажмите «Поделиться» → «На экран “Домой”», откройте Zchat с новой иконки и включите уведомления здесь ещё раз.');
                     } else {
                         uiAlert('Этот браузер не поддерживает уведомления.');
                     }
@@ -7740,7 +7740,7 @@
         function zSystemLight() {
             try { return window.matchMedia('(prefers-color-scheme: light)').matches; } catch (e) { return false; }
         }
-        // Тема «по умолчанию для устройства»: на iPhone — Liquid Glass (светлый или тёмный как в системе), на остальных — фирменная тёмная.
+        // Тема «по умолчанию для устройства»: на устройствах iOS — Жидкое стекло (светлый или тёмный как в системе), на остальных — фирменная тёмная.
         function zAutoTheme() { return zIsIOS() ? (zSystemLight() ? 'ios-light' : 'ios-dark') : 'purple'; }
         function zThemeIsAuto() {
             // Явный выбор помечен флагом. Без флага на iPhone тема всегда «авто»; на остальных работает старое сохранённое значение.
@@ -7844,9 +7844,8 @@
             document.querySelectorAll('.theme-pick').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.theme === 'auto' ? auto : (!auto && btn.dataset.theme === theme));
             });
-            // Стекло на панели быстрого доступа (.bottom-nav, .fab-group) — для всех тем,
-            // где устройство тянет (zGlassLevel > 0). Остальные стеклянные панели
-            // (шапка чата, ввод) остаются только под iOS New — см. ZGLASS_TARGETS.
+            // Жидкое стекло (.bottom-nav, .fab-group, шапка чата, ввод) — только в iOS-темах New;
+            // в остальных темах zApplyIosGlass снимает стекло. См. ZGLASS_TARGETS.
             try { zApplyIosGlass(true); } catch (e) {}
             try { zSyncThemeColor(theme, ios); } catch (e) {}
 
@@ -7925,9 +7924,9 @@
             setTheme(ZTHEMES[(Math.max(0, ZTHEMES.indexOf(current)) + 1) % ZTHEMES.length]);
         }
 
-        // ===== Дизайн iOS-тем: New (Liquid Glass) / Old (классический iOS) =====
+        // ===== Дизайн iOS-тем: New (Жидкое стекло) / Old (классика) =====
         function zIosDesign() { return localStorage.getItem('chat_ios_design') === 'old' ? 'old' : 'new'; }
-        // Алерт в стиле iPhone: «Выберите дизайн» — New / Old
+        // Алерт в системном стиле: «Выберите дизайн» — New / Old
         function pickTheme(name) {
             if (document.getElementById('zios-alert-back')) return;
             const light = zThemeIsLight(name);
@@ -7935,20 +7934,32 @@
             back.id = 'zios-alert-back'; back.className = 'zios-alert-back';
             back.innerHTML = '<div class="zios-alert ' + (light ? 'light' : 'dark') + '" role="alertdialog" aria-modal="true" aria-labelledby="zios-alert-title">' +
                 '<div class="zios-alert-body"><div class="zios-alert-title" id="zios-alert-title">Выберите дизайн</div>' +
-                '<div class="zios-alert-msg">New — Liquid Glass\nOld — iOS 7 (как на iPhone 5s)</div></div>' +
+                '<div class="zios-alert-msg">New — Жидкое стекло\nOld — Классика</div></div>' +
                 '<div class="zios-alert-btns"><button type="button" class="primary" data-d="new">New</button><button type="button" data-d="old">Old</button></div></div>';
+            let closed = false;
+            const onKey = function (e) { if (e.key === 'Escape') close(null); };
             const close = function (design) {
+                if (closed) return;
+                closed = true;
+                document.removeEventListener('keydown', onKey, true);
                 back.classList.remove('show');
-                setTimeout(function () { back.remove(); }, 220);
-                if (design) setTheme(name, design);
+                // Тему применяем после того, как алерт исчез: иначе View Transition снимет «снимок» с полупрозрачным алертом.
+                setTimeout(function () {
+                    back.remove();
+                    if (design) setTheme(name, design);
+                }, 220);
             };
             back.addEventListener('click', function (e) {
                 if (e.target === back) { close(null); return; }
                 const b = e.target.closest && e.target.closest('button[data-d]');
                 if (b) close(b.dataset.d);
             });
+            document.addEventListener('keydown', onKey, true);
             document.body.appendChild(back);
-            requestAnimationFrame(function () { back.classList.add('show'); });
+            requestAnimationFrame(function () {
+                back.classList.add('show');
+                try { back.querySelector('button.primary').focus({ preventScroll: true }); } catch (e) {}
+            });
         }
 
 
@@ -8185,7 +8196,7 @@
             });
         })();
 
-        // ===== Liquid Glass (millkivey/liquid-glass) — подключается только в iOS-темах =====
+        // ===== Жидкое стекло (millkivey/liquid-glass) — подключается только в iOS-темах =====
         // На Chromium стекло гнёт живую страницу. В Safari/Firefox ему нужен именованный источник (data-glass-source):
         // нижней панели и кнопке «+» даём список чатов. Для экрана переписки источник не задаём — там стекло матовое:
         // копировать живую ленту сообщений на каждое новое сообщение слишком дорого для телефона.
@@ -8202,7 +8213,7 @@
             { sel: '.chat-header', type: 'panel',  src: ZGLASS_SRC_CHAT,    lvl: 2 },
             { sel: '.input-area',  type: 'panel',  src: ZGLASS_SRC_CHAT,    lvl: 2 }
         ];
-        // iPhone/iPad — всё включено. Android/ПК: мощные устройства — lite, слабые — только CSS-матовое стекло.
+        // iOS-устройства — всё включено. Android/ПК: мощные устройства — lite, слабые — только CSS-матовое стекло.
         function zGlassLevel() {
             if (zIsIOS()) return 2;
             try {
@@ -8236,8 +8247,8 @@
             el.removeAttribute('data-glass-source');
         }
         function zApplyIosGlass(on) {
-            // Классический iOS (Old) — плоские панели без жидкого стекла.
-            if (document.body.classList.contains('theme-ios-old')) on = false;
+            // Жидкое стекло — только в iOS-темах (New). В purple/telegram/white и т.п., а также в iOS Old — плоские панели.
+            if (!document.body.classList.contains('theme-ios') || document.body.classList.contains('theme-ios-old')) on = false;
             // Светлая ↔ тёмная тема: «капля» вкладок читает цвета при создании, поэтому стекло пересоздаём.
             const gmode = document.body.classList.contains('theme-white') ? 'light' : 'dark';
             if (window.__zGlassMode && window.__zGlassMode !== gmode && window.LiquidGlass && on) {
@@ -12282,6 +12293,13 @@
             }
         }
         function closeChatInfo() { document.getElementById('chat-info-modal').style.display = 'none'; }
+        // Кнопка «Заблокировать» в карточке личного диалога — бан собеседника (как в меню чата).
+        async function blockFriend() {
+            if (!currentChat || currentChat.type !== 'friend') return;
+            selectedChatForAction = { type: 'friend', data: currentChat.id };
+            closeChatInfo();
+            await banUserAction();
+        }
 
 
 
